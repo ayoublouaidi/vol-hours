@@ -1,0 +1,17 @@
+# Render Blueprint — déploiement en 1 clic
+# 1. Créez un repo GitHub avec ce projet
+# 2. Sur render.com : New > Blueprint > connectez votre repo
+# 3. Renseignez les variables UPSTASH_* (voir README)
+
+services:
+  - type: web
+    name: vol-hours
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false

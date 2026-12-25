@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcul Vol Hours - Heures de vol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>✈ Calcul des Heures de Vol (VOL)</h1>
+    <p>Suivi des heures de vol jour / nuit par pilote et par type d'aéronef</p>
+  </header>
+
+  <main>
+    <!-- Calculateur HH:MM -->
+    <section class="card">
+      <h2>Calculateur Heures / Minutes</h2>
+      <form id="calcForm" class="calc-grid">
+        <label>Heures 1 (HH:MM)
+          <input type="text" name="a" placeholder="02:30" required>
+        </label>
+        <label>Opération
+          <select name="op">
+            <option value="add">+ Additionner</option>
+            <option value="sub">− Soustraire</option>
+          </select>
+        </label>
+        <label>Heures 2 (HH:MM)
+          <input type="text" name="b" placeholder="01:15" required>
+        </label>
+        <button type="submit">Calculer</button>
+      </form>
+      <p id="calcResult" class="calc-result"></p>
+    </section>
+
+    <!-- Formulaire d'ajout -->
+    <section class="card">
+      <h2>Ajouter un vol</h2>
+      <form id="entryForm">
+        <div class="form-grid">
+          <label>Date
+            <input type="date" name="date" required>
+          </label>
+          <label>Pilote
+            <input type="text" name="pilot" list="pilotsList" placeholder="Nom du pilote" required>
+          </label>
+          <label>Type d'aéronef
+            <input type="text" name="aircraft" list="aircraftList" placeholder="Ex: C130, PC-21..." required>
+          </label>
+          <label>Heures Jour (HH:MM)
+            <input type="text" name="dayHours" placeholder="00:00">
+          </label>
+          <label>Heures Nuit (HH:MM)
+            <input type="text" name="nightHours" placeholder="00:00">
+          </label>
+          <label>Remarques
+            <input type="text" name="notes" placeholder="Optionnel">
+          </label>
+        </div>
+        <button type="submit">+ Ajouter le vol</button>
+      </form>
+    </section>
+
+    <!-- Fiche individuelle par pilote -->
+    <section class="card">
+      <h2>Fiche individuelle du pilote</h2>
+      <div class="filters">
+        <label>Pilote
+          <select id="pilotSelect"><option value="">-- Choisir un pilote --</option></select>
+        </label>
+      </div>
+      <div id="pilotDetail"></div>
+    </section>
+
+    <!-- Récapitulatif général par escadron -->
+    <section class="card">
+      <h2>Récapitulatif général (escadron)</h2>
+      <div class="table-wrap">
+        <table id="squadronTable">
+          <thead>
+            <tr>
+              <th>Pilote</th>
+              <th>Heures Jour</th>
+              <th>Heures Nuit</th>
+              <th>Total</th>
+              <th>Nb vols</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Récapitulatif par aéronef -->
+    <section class="card">
+      <h2>Heures par type d'aéronef</h2>
+      <div class="table-wrap">
+        <table id="aircraftTable">
+          <thead>
+            <tr>
+              <th>Aéronef</th>
+              <th>Heures Jour</th>
+              <th>Heures Nuit</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Liste des vols -->
+    <section class="card">
+      <h2>Historique des vols</h2>
+      <div class="table-wrap">
+        <table id="entriesTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Pilote</th>
+              <th>Aéronef</th>
+              <th>Jour</th>
+              <th>Nuit</th>
+              <th>Total</th>
+              <th>Remarques</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="pilotsList"></datalist>
+  <datalist id="aircraftList"></datalist>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "vol-hours",
+  "version": "1.0.0",
+  "description": "Flight hours (VOL) calculator for pilots and squadrons",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
